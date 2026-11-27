@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfoSehat · Cari informasi kesehatan dari keluhanmu</title>
+  <meta name="description" content="Tulis keluhan dengan bahasa sehari-hari, lalu temukan kategori penyakit dan artikel kesehatan yang paling relevan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230E6E6A'/><path d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23F7C948'/></svg>">
+</head>
+<body>
+  <header class="atas">
+    <a class="merek" href="#cari" data-hal="cari">
+      <span class="logo" aria-hidden="true"></span>InfoSehat
+    </a>
+    <nav class="menu" aria-label="Menu utama">
+      <a href="#cari" data-hal="cari">Cari</a>
+      <a href="#peta" data-hal="peta">Peta topik</a>
+      <a href="#tentang" data-hal="tentang">Tentang</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HALAMAN CARI ============ -->
+    <section id="hal-cari" class="halaman" aria-labelledby="judul-cari">
+      <h1 id="judul-cari">Ceritakan keluhanmu.<br>Kami carikan bacaannya.</h1>
+      <p class="pengantar">Tulis gejala dengan bahasa sehari-hari. InfoSehat mencari artikel kesehatan yang paling mirip, lalu menebak kategori penyakitnya dari artikel-artikel itu.</p>
+
+      <form id="form-cari" class="kotak-cari" autocomplete="off">
+        <label for="keluhan" class="sr">Keluhan</label>
+        <textarea id="keluhan" rows="2" placeholder="Contoh: sering haus, sering kencing, dan cepat lelah" disabled></textarea>
+        <button type="submit" id="tombol-cari" disabled>Memuat data…</button>
+      </form>
+      <p id="pesan-galat" class="galat" role="alert" hidden></p>
+
+      <div class="contoh" aria-label="Contoh keluhan">
+        <button type="button">batuk lama dan berkeringat malam</button>
+        <button type="button">nyeri dada saat naik tangga</button>
+        <button type="button">sulit tidur dan sering cemas</button>
+        <button type="button">gatal-gatal dan ruam merah</button>
+      </div>
+
+      <div id="hasil" aria-live="polite"></div>
+    </section>
+
+    <!-- ============ HALAMAN PETA TOPIK ============ -->
+    <section id="hal-peta" class="halaman" aria-labelledby="judul-peta" hidden>
+      <h2 id="judul-peta">Peta topik</h2>
+      <p class="pengantar">Setiap titik adalah satu artikel. Artikel yang isinya mirip berdekatan, dan warnanya menunjukkan klaster hasil K-Means. Arahkan kursor ke titik untuk melihat judulnya, atau klik klaster di daftar untuk menyorotnya.</p>
+      <div class="peta-bingkai">
+        <canvas id="peta" aria-label="Sebaran artikel per klaster" role="img"></canvas>
+        <div id="tip" class="tip" hidden></div>
+      </div>
+      <ul id="daftar-klaster" class="daftar-klaster"></ul>
+    </section>
+
+    <!-- ============ HALAMAN TENTANG ============ -->
+    <section id="hal-tentang" class="halaman prosa" aria-labelledby="judul-tentang" hidden>
+      <h2 id="judul-tentang">Tentang InfoSehat</h2>
+      <p>InfoSehat adalah project sains data yang menerapkan klasifikasi, pencarian, dan klasterisasi teks pada artikel kesehatan.</p>
+      <h3>Cara kerja</h3>
+      <ol>
+        <li>Keluhanmu dibersihkan: huruf kecil, tanpa tanda baca, tanpa kata umum, lalu diubah ke kata dasar.</li>
+        <li>Teks diubah menjadi vektor <abbr title="Term Frequency–Inverse Document Frequency">TF-IDF</abbr>, yaitu bobot setiap kata.</li>
+        <li>Vektor itu dibandingkan dengan semua artikel memakai cosine similarity.</li>
+        <li><strong>K-Nearest Neighbors</strong>: <span id="info-k">k</span> artikel paling mirip memberi suara untuk menentukan kategori penyakit.</li>
+        <li><strong>K-Means</strong>: artikel dikelompokkan ke <span id="info-klaster">beberapa</span> klaster tanpa label; artikel lain di klaster yang sama ditampilkan sebagai topik terkait.</li>
+      </ol>
+      <h3>Data</h3>
+      <p><span id="info-jumlah">Ratusan</span> topik kesehatan dari <a href="https://medlineplus.gov/" target="_blank" rel="noopener">MedlinePlus</a>, layanan informasi kesehatan milik U.S. National Library of Medicine. Teks diterjemahkan otomatis ke bahasa Indonesia dengan model MarianMT (Helsinki-NLP opus-mt-en-id), sehingga sebagian istilah mungkin kurang tepat.</p>
+      <h3>Batasan</h3>
+      <p>InfoSehat membantu menemukan bacaan, bukan alat diagnosis. Untuk keluhan yang mengganggu, berat, atau tidak kunjung membaik, periksakan diri ke tenaga kesehatan.</p>
+    </section>
+  </main>
+
+  <footer class="bawah">
+    <p>Informasi ini bukan diagnosis medis. Sumber artikel: <a href="https://medlineplus.gov/" target="_blank" rel="noopener">MedlinePlus.gov</a>, diterjemahkan otomatis.</p>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

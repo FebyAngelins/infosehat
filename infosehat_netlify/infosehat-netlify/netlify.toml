@@ -1,0 +1,9 @@
+# Pengaturan Netlify: website statis, tidak perlu proses build
+[build]
+  publish = "."
+
+# file data model jarang berubah, jadi boleh disimpan di cache browser selama 1 hari
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
