@@ -65,3 +65,7 @@ json.dump({"terms": terms, "idf": idf}, open(f"{OUT}/vocab.json", "w"), ensure_a
 json.dump(docs, open(f"{OUT}/docs.json", "w"), separators=(",", ":"))
 json.dump(meta, open(f"{OUT}/meta.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print("k", meta["k"], meta["weights"], "classes", len(meta["classes"]), "y sample", meta["y"][:5])
+
+# --- isi lengkap artikel untuk jendela "Baca artikel" (dimuat saat dibutuhkan)
+json.dump([str(t) for t in web["isi_teks_id"]], open(f"{OUT}/isi.json", "w"), ensure_ascii=False, separators=(",", ":"))
+print("isi.json ditulis")

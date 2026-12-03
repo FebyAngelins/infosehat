@@ -2,83 +2,196 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>InfoSehat · Cari informasi kesehatan dari keluhanmu</title>
   <meta name="description" content="Tulis keluhan dengan bahasa sehari-hari, lalu temukan kategori penyakit dan artikel kesehatan yang paling relevan.">
+  <meta name="theme-color" content="#F4F6F5">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230E6E6A'/><path d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23F7C948'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='10' fill='%231E8A5A'/><path d='M13 8h6v5h5v6h-5v5h-6v-5H8v-6h5z' fill='%23fff'/></svg>">
 </head>
 <body>
-  <header class="atas">
-    <a class="merek" href="#cari" data-hal="cari">
-      <span class="logo" aria-hidden="true"></span>InfoSehat
-    </a>
-    <nav class="menu" aria-label="Menu utama">
-      <a href="#cari" data-hal="cari">Cari</a>
-      <a href="#peta" data-hal="peta">Peta topik</a>
-      <a href="#tentang" data-hal="tentang">Tentang</a>
-    </nav>
+  <a class="lewati" href="#keluhan">Langsung ke kotak keluhan</a>
+
+  <!-- ============ KEPALA APLIKASI ============ -->
+  <header class="kepala">
+    <span class="merek"><span class="logo" aria-hidden="true"></span>InfoSehat</span>
+    <p id="status" class="status" role="status" data-keadaan="muat"><span class="tanda" aria-hidden="true"></span><span id="status-teks">Memuat data…</span></p>
   </header>
 
-  <main>
-    <!-- ============ HALAMAN CARI ============ -->
-    <section id="hal-cari" class="halaman" aria-labelledby="judul-cari">
-      <h1 id="judul-cari">Ceritakan keluhanmu.<br>Kami carikan bacaannya.</h1>
-      <p class="pengantar">Tulis gejala dengan bahasa sehari-hari. InfoSehat mencari artikel kesehatan yang paling mirip, lalu menebak kategori penyakitnya dari artikel-artikel itu.</p>
+  <main id="utama" class="utama">
+    <h1 class="sr">InfoSehat: cari informasi kesehatan dari keluhanmu</h1>
 
-      <form id="form-cari" class="kotak-cari" autocomplete="off">
-        <label for="keluhan" class="sr">Keluhan</label>
-        <textarea id="keluhan" rows="2" placeholder="Contoh: sering haus, sering kencing, dan cepat lelah" disabled></textarea>
-        <button type="submit" id="tombol-cari" disabled>Memuat data…</button>
-      </form>
-      <p id="pesan-galat" class="galat" role="alert" hidden></p>
+    <!-- ============ TAB 1: CARI ============ -->
+    <section class="layar" id="layar-cari" data-layar="cari" aria-labelledby="judul-cari">
+      <div class="kolom-kiri">
+        <div class="sambutan">
+          <div class="sambutan-teks">
+            <p class="sapa">Halo, semoga sehat selalu</p>
+            <h2 id="judul-cari">Apa keluhanmu hari ini?</h2>
+          </div>
+          <div class="maskot-wadah">
+            <button type="button" class="maskot" id="maskot" aria-label="Sentuh maskot InfoSehat">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <ellipse class="bayang-maskot" cx="60" cy="108" rx="30" ry="5" fill="#000" opacity=".06"/>
+                <g class="badan">
+                  <rect x="26" y="18" width="68" height="84" rx="34" fill="#fff"/>
+                  <path d="M26 60h68v8a34 34 0 0 1-68 0z" fill="#7CCFA2"/>
+                  <rect x="26" y="18" width="68" height="84" rx="34" fill="none" stroke="#1E2A33" stroke-width="3"/>
+                  <g class="mata mata-biasa"><circle class="pupil" cx="48" cy="50" r="4.5" fill="#1E2A33"/><circle class="pupil" cx="72" cy="50" r="4.5" fill="#1E2A33"/></g>
+                  <g class="mata mata-senang" fill="none" stroke="#1E2A33" stroke-width="3" stroke-linecap="round"><path d="M43 52q5-7 10 0"/><path d="M67 52q5-7 10 0"/></g>
+                  <g class="mata mata-pusing" fill="none" stroke="#1E2A33" stroke-width="2.6" stroke-linecap="round"><path d="M44 46l8 8M52 46l-8 8"/><path d="M68 46l8 8M76 46l-8 8"/></g>
+                  <circle class="pipi" cx="42" cy="60" r="4" fill="#FFB4A2" opacity=".8"/><circle class="pipi" cx="78" cy="60" r="4" fill="#FFB4A2" opacity=".8"/>
+                  <path class="mulut mulut-biasa" d="M53 59q7 6 14 0" fill="none" stroke="#1E2A33" stroke-width="3" stroke-linecap="round"/>
+                  <path class="mulut mulut-senang" d="M52 58h16q-1 9-8 9t-8-9z" fill="#1E2A33"/>
+                  <path class="mulut mulut-pusing" d="M52 62q4-4 8 0t8 0" fill="none" stroke="#1E2A33" stroke-width="3" stroke-linecap="round"/>
+                  <path class="plus" d="M88 20h8v8h8v8h-8v8h-8v-8h-8v-8h8z" fill="#FFD66B" stroke="#1E2A33" stroke-width="2.5" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </button>
+            <p class="gelembung" id="gelembung" role="status" aria-live="polite" hidden></p>
+          </div>
+        </div>
 
-      <div class="contoh" aria-label="Contoh keluhan">
-        <button type="button">batuk lama dan berkeringat malam</button>
-        <button type="button">nyeri dada saat naik tangga</button>
-        <button type="button">sulit tidur dan sering cemas</button>
-        <button type="button">gatal-gatal dan ruam merah</button>
+        <form id="form-cari" class="kotak-cari" autocomplete="off" novalidate>
+          <label for="keluhan" class="sr">Keluhan</label>
+          <textarea id="keluhan" rows="3" placeholder="Ceritakan dengan bahasa sehari-hari, misalnya: sakit pinggang dan sering kencing" disabled></textarea>
+          <div class="kotak-bawah">
+            <span class="petunjuk">Tekan Enter untuk mencari</span>
+            <button type="submit" id="tombol-cari" class="tombol-kirim" disabled aria-label="Cari">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </form>
+        <p id="pesan-galat" class="galat" role="alert" hidden></p>
+
+        <div class="contoh" aria-label="Contoh keluhan">
+          <button type="button" class="chip"><span class="chip-ikon c-paru" aria-hidden="true"></span>batuk lama dan berkeringat malam</button>
+          <button type="button" class="chip"><span class="chip-ikon c-jantung" aria-hidden="true"></span>nyeri dada saat naik tangga</button>
+          <button type="button" class="chip"><span class="chip-ikon c-otak" aria-hidden="true"></span>sulit tidur dan sering cemas</button>
+          <button type="button" class="chip"><span class="chip-ikon c-cerna" aria-hidden="true"></span>ulu hati perih setelah makan</button>
+        </div>
+
+        <section class="kartu apa-itu" aria-labelledby="judul-apa-itu">
+          <h3 id="judul-apa-itu">Apa itu InfoSehat?</h3>
+          <p>InfoSehat adalah web untuk mencari bacaan kesehatan dari keluhan yang kamu tulis dengan bahasa sehari-hari. Kamu tidak perlu tahu nama penyakitnya: cukup ceritakan apa yang dirasakan, lalu InfoSehat menebak kategori penyakitnya dan menunjukkan artikel yang paling cocok.</p>
+          <ul class="fitur">
+            <li><button type="button" data-ke="cari" class="k-mint"><span class="fitur-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></span><span><b>Cari dari keluhan</b><small>Tulis gejalanya, dapatkan kategori dan artikel</small></span></button></li>
+            <li><button type="button" data-ke="kategori" class="k-persik"><span class="fitur-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span><b>Jelajahi 11 kategori</b><small>Lihat semua artikel per kelompok penyakit</small></span></button></li>
+            <li><button type="button" data-ke="peta" class="k-lavender"><span class="fitur-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2"/><circle cx="12" cy="6" r="1.6"/><circle cx="9" cy="13" r="1.6"/><circle cx="16" cy="15" r="2"/><circle cx="14" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.4"/></svg></span><span><b>Lihat peta topik</b><small>Artikel yang mirip berkumpul dalam satu klaster</small></span></button></li>
+            <li><button type="button" data-ke="tentang" class="k-langit"><span class="fitur-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M8.2 6.5c5 .5 7.6 2.3 7.8 4.6M15.8 13c-.4 2.6-3.2 4.4-7.6 4.8"/></svg></span><span><b>Pahami cara kerja model</b><small>Dari data, preprocessing, TF-IDF, KNN, hingga hasil</small></span></button></li>
+          </ul>
+          <p class="apa-itu-catatan">Datanya dari MedlinePlus (National Library of Medicine, AS), diterjemahkan ke bahasa Indonesia. InfoSehat membantu menemukan bacaan, bukan pengganti pemeriksaan dokter.</p>
+        </section>
+
+        <ul class="statistik" aria-label="Isi data">
+          <li><b id="st-artikel">–</b><span>artikel</span></li>
+          <li><b id="st-kategori">–</b><span>kategori</span></li>
+          <li><b id="st-klaster">–</b><span>klaster</span></li>
+        </ul>
       </div>
 
-      <div id="hasil" aria-live="polite"></div>
+      <div class="kolom-kanan" id="hasil" aria-live="polite">
+        <div class="kosong-hasil">
+          <p class="kosong-judul">Hasil pencarian muncul di sini</p>
+          <p>InfoSehat mencari 3 artikel yang paling mirip dengan keluhanmu, memakai suara mereka untuk menebak kategori penyakit, lalu menampilkan artikel yang bisa kamu baca.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- ============ HALAMAN PETA TOPIK ============ -->
-    <section id="hal-peta" class="halaman" aria-labelledby="judul-peta" hidden>
-      <h2 id="judul-peta">Peta topik</h2>
-      <p class="pengantar">Setiap titik adalah satu artikel. Artikel yang isinya mirip berdekatan, dan warnanya menunjukkan klaster hasil K-Means. Arahkan kursor ke titik untuk melihat judulnya, atau klik klaster di daftar untuk menyorotnya.</p>
-      <div class="peta-bingkai">
-        <canvas id="peta" aria-label="Sebaran artikel per klaster" role="img"></canvas>
+    <!-- ============ TAB 2: KATEGORI ============ -->
+    <section class="layar" id="layar-kategori" data-layar="kategori" aria-labelledby="judul-kategori" hidden>
+      <div class="judul-layar">
+        <h2 id="judul-kategori">Jelajahi kategori</h2>
+        <p>Pilih kategori untuk melihat semua artikelnya.</p>
+      </div>
+      <ul id="grid-kategori" class="grid-kategori"></ul>
+      <div id="daftar-kategori" class="daftar-kategori" hidden></div>
+    </section>
+
+    <!-- ============ TAB 3: PETA ============ -->
+    <section class="layar" id="layar-peta" data-layar="peta" aria-labelledby="judul-peta" hidden>
+      <div class="judul-layar">
+        <h2 id="judul-peta">Peta topik</h2>
+        <p>Setiap titik adalah satu artikel, warnanya klaster hasil K-Means. Klik titik untuk membaca artikelnya, atau pilih klaster untuk menyorotnya.</p>
+      </div>
+      <div class="kartu peta-bingkai">
+        <canvas id="peta" role="img" aria-label="Sebaran artikel per klaster K-Means"></canvas>
         <div id="tip" class="tip" hidden></div>
       </div>
       <ul id="daftar-klaster" class="daftar-klaster"></ul>
     </section>
 
-    <!-- ============ HALAMAN TENTANG ============ -->
-    <section id="hal-tentang" class="halaman prosa" aria-labelledby="judul-tentang" hidden>
-      <h2 id="judul-tentang">Tentang InfoSehat</h2>
-      <p>InfoSehat adalah project sains data yang menerapkan klasifikasi, pencarian, dan klasterisasi teks pada artikel kesehatan.</p>
-      <h3>Cara kerja</h3>
-      <ol>
-        <li>Keluhanmu dibersihkan: huruf kecil, tanpa tanda baca, tanpa kata umum, lalu diubah ke kata dasar.</li>
-        <li>Teks diubah menjadi vektor <abbr title="Term Frequency–Inverse Document Frequency">TF-IDF</abbr>, yaitu bobot setiap kata.</li>
-        <li>Vektor itu dibandingkan dengan semua artikel memakai cosine similarity.</li>
-        <li><strong>K-Nearest Neighbors</strong>: <span id="info-k">k</span> artikel paling mirip memberi suara untuk menentukan kategori penyakit.</li>
-        <li><strong>K-Means</strong>: artikel dikelompokkan ke <span id="info-klaster">beberapa</span> klaster tanpa label; artikel lain di klaster yang sama ditampilkan sebagai topik terkait.</li>
-      </ol>
-      <h3>Data</h3>
-      <p><span id="info-jumlah">Ratusan</span> topik kesehatan dari <a href="https://medlineplus.gov/" target="_blank" rel="noopener">MedlinePlus</a>, layanan informasi kesehatan milik U.S. National Library of Medicine. Teks diterjemahkan otomatis ke bahasa Indonesia dengan model MarianMT (Helsinki-NLP opus-mt-en-id), sehingga sebagian istilah mungkin kurang tepat.</p>
-      <h3>Batasan</h3>
-      <p>InfoSehat membantu menemukan bacaan, bukan alat diagnosis. Untuk keluhan yang mengganggu, berat, atau tidak kunjung membaik, periksakan diri ke tenaga kesehatan.</p>
+    <!-- ============ TAB 4: TENTANG ============ -->
+    <section class="layar" id="layar-tentang" data-layar="tentang" aria-labelledby="judul-tentang" hidden>
+      <div class="judul-layar">
+        <h2 id="judul-tentang">Cara kerja model</h2>
+        <p>Lihat apa yang terjadi pada keluhanmu langkah demi langkah, dan bagaimana model ini dibuat dari data MedlinePlus.</p>
+      </div>
+
+      <div class="segmen-pilih" role="tablist" aria-label="Pilih penjelasan">
+        <span class="segmen-sorot" aria-hidden="true"></span>
+        <button type="button" role="tab" id="tab-alur" aria-selected="true" aria-controls="panel-alur">Dari keluhan ke hasil</button>
+        <button type="button" role="tab" id="tab-latih" aria-selected="false" aria-controls="panel-latih" tabindex="-1">Dari data ke model</button>
+      </div>
+
+      <!-- panel 1: jejak satu keluhan -->
+      <div id="panel-alur" role="tabpanel" aria-labelledby="tab-alur">
+        <form id="form-jejak" class="kotak-jejak" autocomplete="off">
+          <label for="keluhan-jejak" class="sr">Keluhan contoh</label>
+          <input id="keluhan-jejak" type="text" value="sakit pinggang sebelah kiri dan sering berkeringat">
+          <button type="submit" class="tombol-utama">Jalankan</button>
+        </form>
+        <ol id="alur" class="alur" aria-live="polite">
+          <li class="memuat">Memuat model…</li>
+        </ol>
+      </div>
+
+      <!-- panel 2: proses pembuatan model -->
+      <div id="panel-latih" role="tabpanel" aria-labelledby="tab-latih" hidden>
+        <ol id="latih" class="alur"></ol>
+      </div>
+
+      <div class="kartu prosa">
+        <h3>Sumber data</h3>
+        <p><span id="info-jumlah">Ratusan</span> topik kesehatan dari <a href="https://medlineplus.gov/" target="_blank" rel="noopener">MedlinePlus</a>, layanan informasi kesehatan milik U.S. National Library of Medicine. Teks diterjemahkan otomatis ke bahasa Indonesia dengan model MarianMT (Helsinki-NLP opus-mt-en-id), jadi sebagian istilah mungkin janggal. Model memakai k = <span id="info-k">3</span> dan <span id="info-klaster">beberapa</span> klaster.</p>
+      </div>
+      <div class="kartu prosa kartu-peringatan">
+        <h3>Batasan</h3>
+        <p>InfoSehat membantu menemukan bacaan, bukan alat diagnosis. Untuk keluhan yang berat atau tidak kunjung membaik, periksakan diri ke tenaga kesehatan.</p>
+      </div>
     </section>
   </main>
 
-  <footer class="bawah">
-    <p>Informasi ini bukan diagnosis medis. Sumber artikel: <a href="https://medlineplus.gov/" target="_blank" rel="noopener">MedlinePlus.gov</a>, diterjemahkan otomatis.</p>
-  </footer>
+  <!-- ============ NAVIGASI BAWAH ============ -->
+  <nav class="navbar" aria-label="Menu utama">
+    <span class="nav-sorot" aria-hidden="true"></span>
+    <button type="button" data-tab="cari" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span>Cari</span>
+    </button>
+    <button type="button" data-tab="kategori">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Kategori</span>
+    </button>
+    <button type="button" data-tab="peta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2"/><circle cx="12" cy="6" r="1.6"/><circle cx="9" cy="13" r="1.6"/><circle cx="16" cy="15" r="2"/><circle cx="14" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.4"/></svg><span>Peta</span>
+    </button>
+    <button type="button" data-tab="tentang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="12" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M8.2 6.5c5 .5 7.6 2.3 7.8 4.6M15.8 13c-.4 2.6-3.2 4.4-7.6 4.8"/></svg><span>Cara kerja</span>
+    </button>
+  </nav>
+
+  <!-- ============ LEMBAR BACA ARTIKEL ============ -->
+  <dialog id="lembar" class="lembar" aria-labelledby="baca-judul">
+    <div class="lembar-pegangan" aria-hidden="true"></div>
+    <div class="lembar-kepala">
+      <button type="button" id="tutup-lembar" class="tombol-bulat" aria-label="Tutup artikel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="lembar-isi" id="isi-baca"></div>
+  </dialog>
 
   <script src="engine.js"></script>
   <script src="app.js"></script>

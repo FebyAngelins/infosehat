@@ -12,18 +12,54 @@
     "darah tinggi": "tekanan darah tinggi hipertensi",
     "kencing": "buang air kecil kemih",
     "pipis": "buang air kecil kemih",
+    "anyang": "infeksi saluran kemih",
     "pusing": "sakit kepala",
+    "sakit kepala sebelah": "migrain",
+    "migren": "migrain",
     "mencret": "diare",
     "sembelit": "sulit buang air besar konstipasi",
     "maag": "lambung asam lambung",
+    "dada panas": "heartburn asam lambung",
+    "dada perih": "heartburn asam lambung",
+    "ulu hati": "heartburn asam lambung",
+    "perut perih": "asam lambung",
     "sesak": "sesak napas",
     "pilek": "hidung tersumbat flu",
+    "berdahak": "lendir batuk",
+    "dahak": "lendir batuk",
+    "meriang": "demam",
+    "panas dingin": "demam menggigil",
+    "tipes": "tifoid demam",
+    "tifus": "tifoid demam",
+    "mimisan": "hidung berdarah",
+    "telinga berdenging": "tinnitus telinga",
     "telat haid": "kehamilan menstruasi terlambat",
     "haid": "menstruasi",
+    "keputihan": "vagina cairan infeksi jamur",
     "deg-degan": "jantung berdebar",
+    "kaki bengkak": "bengkak edema",
+    "pinggang": "punggung bawah ginjal",
+    "encok": "punggung bawah nyeri sendi",
+    "pegal": "nyeri otot",
+    "kesemutan": "mati rasa saraf",
+    "kebas": "mati rasa saraf",
     "benjolan": "benjolan tumor",
-    "gatal": "gatal kulit ruam"
+    "gatal": "gatal kulit ruam",
+    "bisul": "kulit infeksi nanah",
+    "sakit gigi": "gigi gusi",
+    "gusi": "gusi gigi",
+    "susah tidur": "insomnia",
+    "sulit tidur": "insomnia",
+    "sedih": "depresi",
+    "stres": "stres cemas",
+    "cemas": "kecemasan",
+    "lemas": "lelah lemah"
   };
+
+  // kata keterangan yang tidak membedakan penyakit tapi bisa menyesatkan
+  // (misalnya "kiri" banyak muncul di artikel jantung: "bilik kiri")
+  var KATA_PENGGANGGU = new Set(("kiri kanan belah sebelah terus kadang kali asa rasa suka banget sekali " +
+    "parah mulai hari ini kemarin minggu bulan tahun saya aku sudah udah lagi").split(" "));
 
   // imbuhan untuk stemming cadangan (kata yang tidak ada di peta kata dasar)
   var AWALAN = ["meng", "meny", "mem", "men", "me", "peng", "peny", "pem", "pen", "pe",
@@ -77,7 +113,8 @@
         }
       });
     });
-    for (var i = 0; i < kandidat.length; i++) if (kd[kandidat[i]]) return kandidat[i];
+    // kandidat terlalu pendek (< 4 huruf) diabaikan supaya tidak salah tebak, mis. "menelan" -> "tel"
+    for (var i = 1; i < kandidat.length; i++) if (kandidat[i].length >= 4 && kd[kandidat[i]]) return kandidat[i];
     return kata;
   };
 
@@ -93,7 +130,7 @@
     var kata = String(teks).toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/)
       .filter(function (k) { return k.length > 1 && !self.stop.has(k); })
       .map(function (k) { return self.stem(k); })
-      .filter(function (k) { return k.length > 1 && !self.stopTambahan.has(k); });
+      .filter(function (k) { return k.length > 1 && !self.stopTambahan.has(k) && !KATA_PENGGANGGU.has(k); });
     return kata;
   };
 
